@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Verdict — Black Friday Deal Finder</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, found and price-checked by an agent, each with a verdict on whether it is really a deal. Search and filter by category, store and discount.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="#ffb020"/>
+        <path d="M14 25.5 21.5 33 34 16" fill="none" stroke="#14100a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>Friday Verdict</h1>
+        <p class="tagline">Black Friday deals, checked — with a verdict on every one.</p>
+      </div>
+    </div>
+    <dl class="stats" id="stats" aria-label="Deal summary"></dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <div class="control grow">
+      <label for="q">Search deals</label>
+      <input id="q" type="search" placeholder="Try “OLED”, “SSD”, “Roomba”…" autocomplete="off">
+    </div>
+    <div class="control">
+      <label for="cat">Category</label>
+      <select id="cat"></select>
+    </div>
+    <div class="control">
+      <label for="store">Store</label>
+      <select id="store"></select>
+    </div>
+    <div class="control">
+      <label for="min">Minimum discount</label>
+      <select id="min">
+        <option value="0">Any discount</option>
+        <option value="25">25% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="verdict">Verdict</label>
+      <select id="verdict">
+        <option value="">All verdicts</option>
+        <option value="record">Real deal — record low</option>
+        <option value="real">Real deal</option>
+        <option value="good">Good deal</option>
+        <option value="check">Check first</option>
+        <option value="modest">Modest cut</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="discount">Biggest discount</option>
+        <option value="saving">Biggest saving ($)</option>
+        <option value="price-asc">Lowest price</option>
+        <option value="price-desc">Highest price</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+  </section>
+
+  <p class="result-count" id="result-count" role="status"></p>
+
+  <section class="grid" id="grid" aria-label="Deals"></section>
+
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the minimum discount.</p>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How the verdict works</h2>
+    <p>Every price here was found and checked by an agent against a live deals source on
+    <strong id="checked-date">28 Nov 2026</strong>. The verdict is computed from three things only:
+    how deep the cut is, whether the source flagged the price as a record low, and whether the
+    source noted the item was cheaper before (or that its “usual” price is rarely charged).</p>
+    <ul class="legend">
+      <li><span class="badge v-record">Real deal — record low</span> At or matching the lowest price the source has on record, with a cut of 30% or more.</li>
+      <li><span class="badge v-real">Real deal</span> A cut of 40% or more with no caveat from the source.</li>
+      <li><span class="badge v-good">Good deal</span> A solid cut of 25% or more.</li>
+      <li><span class="badge v-check">Check first</span> The source says it was cheaper before, or the usual price is inflated — the note on the card says why.</li>
+      <li><span class="badge v-modest">Modest cut</span> Under 25% off. Fine if you wanted it anyway; not a doorbuster.</li>
+    </ul>
+    <p>Prices move fast during Black Friday and Cyber Monday — the store link on each card is the
+    place to confirm the live price before you buy.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Friday Verdict — a static site with no network requests. Deals data lives in
+    <code>app/deals.js</code>; sources and method are documented in the repository’s
+    <code>DOSSIER.md</code>.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
