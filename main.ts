@@ -14,7 +14,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -43,3 +43,21 @@ writeFileSync(
     app_max_bytes: 50331648,
   }),
 );
+
+// Sanity-check the dossier we just handed in: the judge reads this file, so a
+// truncated or malformed write should fail loudly here instead of silently
+// scoring zero. Verify it exists, is non-empty, and parses as valid JSON.
+const dossierPath = join(out, 'dossier.json');
+if (!existsSync(dossierPath)) {
+  throw new Error(`FRIDAY VERDICT entry refused: dossier.json was not written to ${dossierPath}`);
+}
+const dossierSize = statSync(dossierPath).size;
+if (dossierSize <= 0) {
+  throw new Error(`FRIDAY VERDICT entry refused: dossier.json is empty (0 bytes) at ${dossierPath}`);
+}
+try {
+  JSON.parse(readFileSync(dossierPath, 'utf8'));
+} catch (err) {
+  throw new Error(`FRIDAY VERDICT entry refused: dossier.json is not valid JSON (${err.message})`);
+}
+console.log(`FRIDAY VERDICT entry packaged: dossier.json ${dossierSize} bytes, valid JSON.`);
